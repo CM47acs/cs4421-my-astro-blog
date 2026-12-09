@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import * as cdk from 'aws-cdk-lib/core';
 import { StaticSiteStack } from '../lib/cdk-stack';
-import { ContainerSiteStack } from '../lib/container-site-stack';
 
 const app = new cdk.App();
 const environment = { account: '438456518186', region: 'us-east-1' };
@@ -21,6 +20,3 @@ new StaticSiteStack(app, 'StaticSiteStack', {
   /* For more information, see https://docs.aws.aamazon.com/cdk/latest/guide/environments.html */
 });
 
-new ContainerSiteStack(app, 'ContainerSiteStack', {
-  env: environment,
-});
