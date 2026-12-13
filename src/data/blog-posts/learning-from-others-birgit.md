@@ -2,7 +2,7 @@
 title: "Birgit Penzenstadler"
 slug: learning-from-others-Birgit
 publishDate: "9 Dec 2026"
-description: "What I learned from the talk by Eoin P. O'Brien."
+description: "What I learned from the talk by Birgit Penzenstadler."
 backgroundImage: "/assets/grad8.webp"
 backgroundPosition: center
 backgroundSize: cover
