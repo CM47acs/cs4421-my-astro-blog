@@ -9,6 +9,10 @@ const posts = defineCollection({
 		publishDate: z.union([z.string(), z.date()]),
 		description: z.string(),
 		thumbnail: z.string().optional(),
+		backgroundColor: z.string().optional(),
+		backgroundImage: z.string().optional(),
+		backgroundPosition: z.string().optional(),
+		backgroundSize: z.string().optional(),
 		pinned: z.boolean().default(false),
 	}),
 });

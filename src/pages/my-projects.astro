@@ -1,0 +1,39 @@
+---
+import SectionLayout from '../layouts/SectionLayout.astro';
+
+const title = 'My projects';
+const description = 'Projects I have worked on';
+const permalink = `${Astro.site.href}my-projects`;
+const backgroundImage = '/assets/grad2.webp';
+---
+
+<SectionLayout
+  title={title}
+  description={description}
+  permalink={permalink}
+  current="my-projects"
+  backgroundImage={backgroundImage}
+>
+  <p>
+    Some of the projects I've worked on this year:
+  </p>
+<table>
+  <caption>My future goals</caption>
+  <thead>
+    <tr>
+      <th scope="col">Project</th>
+      <th scope="col">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>headCount</td>
+      <td>A website that allows event managers to track attendance, manage registrations and payments</td>
+    </tr>
+    <tr>
+      <td>SystemFetch</td>
+      <td>A tool for fetching and processing system information on Linux</td>
+    </tr>
+  </tbody>
+</table>
+</SectionLayout>

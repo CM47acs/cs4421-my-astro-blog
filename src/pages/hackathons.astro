@@ -1,0 +1,25 @@
+---
+import SectionLayout from '../layouts/SectionLayout.astro';
+
+const title = 'Hackathons';
+const description = 'Ideas, teamwork, and making things';
+const permalink = `${Astro.site.href}hackathons`;
+const backgroundImage = '/assets/grad6.webp';
+---
+
+<SectionLayout
+  title={title}
+  description={description}
+  permalink={permalink}
+  current="hackathons"
+  backgroundImage={backgroundImage}
+>
+  <p>
+    The Tines hackathon that was held in UL earlier this year was a great experience. I was able to work with a team of people that I had never worked with before, and we were able to create a solution to the problem we were given, make an MVP as well as a roadmap for the future of the product if we dedided to continue with it. It was a fun and rewarding experience that got me a lot of experience in working with a team and creating a product from scratch. I would highly recommend participating in hackathons.
+  </p>
+
+  <img src="/assets/blog/hacka.jpg" alt="Hackathon Image" />
+  <p>
+    The most challenging part to me was the time limit, we were given only a couple of hours from start to finish and it was a huge challenge but we were able to work together and get the job done.
+  </p>
+</SectionLayout>

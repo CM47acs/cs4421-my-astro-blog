@@ -8,14 +8,34 @@ export interface Props {
   description: string;
   permalink: string;
   current?: string;
+  backgroundColor?: string;
+  backgroundImage?: string;
+  backgroundPosition?: string;
+  backgroundSize?: string;
 }
-const { title, description, permalink, current } = Astro.props;
+const {
+  title,
+  description,
+  permalink,
+  current,
+  backgroundColor,
+  backgroundImage,
+  backgroundPosition = 'center',
+  backgroundSize = 'cover',
+} = Astro.props;
+
+const pageStyle = {
+  '--page-background-color': backgroundColor,
+  '--page-background-image': backgroundImage ? `url("${backgroundImage}")` : undefined,
+  '--page-background-position': backgroundPosition,
+  '--page-background-size': backgroundSize,
+};
 ---
 <html lang="en">
 <head>
   <BaseHead title={title} description={description} permalink={permalink} />
 </head>
-<body>
+<body style={pageStyle}>
   <div class="layout">
     <Header current={current} />
 

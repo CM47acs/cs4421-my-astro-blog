@@ -2,7 +2,6 @@
 import { getCollection, render } from 'astro:content'
 import readingTime from 'reading-time'
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Bio from '../../components/Bio.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -12,7 +11,7 @@ export async function getStaticPaths() {
   }));
 }
 
-const slug = Astro.params.slug;
+const slug = (Astro.params as { slug: string }).slug;
 const posts = await getCollection('posts');
 const post = posts.find((entry) => entry.data.slug === slug);
 
@@ -28,7 +27,16 @@ const permalink = `${Astro.site.href}blog/${slug ?? ''}`;
 const Content = post ? (await render(post)).Content : undefined;
 ---
 
-<BaseLayout title={title} description={description} permalink={permalink} current="blog">
+<BaseLayout
+  title={title}
+  description={description}
+  permalink={permalink}
+  current={post?.data.slug.startsWith('learning-from-others-') ? 'learning-from-others' : undefined}
+  backgroundColor={post?.data.backgroundColor}
+  backgroundImage={post?.data.backgroundImage}
+  backgroundPosition={post?.data.backgroundPosition}
+  backgroundSize={post?.data.backgroundSize}
+>
   {post && Content ? (
     <>
       <header>
@@ -48,7 +56,6 @@ const Content = post ? (await render(post)).Content : undefined;
           <Content />
         </article>
         <hr />
-        <Bio />
       </div>
     </>
   ) : (

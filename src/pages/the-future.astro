@@ -1,0 +1,112 @@
+---
+import SectionLayout from '../layouts/SectionLayout.astro';
+
+const title = 'The future';
+const description = 'What I hope to explore next';
+const permalink = `${Astro.site.href}the-future`;
+const backgroundImage = '/assets/grad4.webp';
+---
+
+<SectionLayout
+  title={title}
+  description={description}
+  permalink={permalink}
+  current="the-future"
+  backgroundImage={backgroundImage}
+>
+<table>
+  <caption>My future goals</caption>
+  <thead>
+    <tr>
+      <th scope="col">Goal</th>
+      <th scope="col">Why?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Learn Rust</td>
+      <td>Expand my skill set and improve my general programming knowledge</td>
+    </tr>
+    <tr>
+      <td>Continue working on my video game</td>
+      <td>Hone my programming skills and project management abilities</td>
+    </tr>
+    <tr>
+      <td>Learn more about AI and ML</td>
+      <td>Machine Learning is super interesting and I want to explore its applications as AI in video games</td>
+    </tr>
+  </tbody>
+</table>
+  <div class="table-scroll">
+    <table class="reading-list">
+      <caption>My Reading List</caption>
+      <thead>
+        <tr>
+          <th scope="col">Cover</th>
+          <th scope="col">Book</th>
+          <th scope="col">Author</th>
+          <th scope="col">Why I want to read it</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <img class="book-cover" src="/assets/blog/rustbook.jpg" alt="Rust book cover" />
+          </td>
+          <td>Programming Rust: Fast, Safe Systems Development</td>
+          <td>Jim Blander, Jason Orendorff, Leonora F.S Tindall</td>
+          <td>Learn to write efficient and safe systems code in Rust</td>
+        </tr>
+        <tr>
+          <td>
+            <img class="book-cover" src="/assets/blog/MLbook.jpg" alt="Machine Learning book cover" />
+          </td>
+          <td>Hands-On Machine Learning with Scikit-Learn and PyTorch</td>
+          <td>Aurélien Géron</td>
+          <td>Learn to apply machine learning techniques in practice</td>
+        </tr>
+        <tr>
+          <td>
+            <img class="book-cover" src="/assets/blog/mundane.webp" alt="Master the Mundane book cover" />
+          </td>
+          <td>Master the Mundane</td>
+          <td>Amy Marie Hann</td>
+          <td>Help with defeating my procrastination</td>
+        </tr>
+        <tr>
+          <td>
+            <img class="book-cover" src="/assets/blog/magic.webp" alt="Big Magic book cover" />
+          </td>
+          <td>Big Magic</td>
+          <td>Elizabeth Gilbert</td>
+          <td>Help expand my creativity and overcome fear</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</SectionLayout>
+
+<style>
+  .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .reading-list {
+    min-width: 36rem;
+  }
+
+  .reading-list th,
+  .reading-list td {
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .reading-list .book-cover {
+    border-radius: 4px;
+    display: block;
+    height: 120px;
+    object-fit: contain;
+    width: auto;
+  }
+</style>

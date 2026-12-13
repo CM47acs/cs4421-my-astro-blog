@@ -1,0 +1,24 @@
+---
+import SectionLayout from '../layouts/SectionLayout.astro';
+
+const title = 'Volunteering';
+const description = 'Giving time and getting involved';
+const permalink = `${Astro.site.href}volunteering`;
+const backgroundImage = '/assets/grad5.webp';
+---
+
+<SectionLayout
+  title={title}
+  description={description}
+  permalink={permalink}
+  current="volunteering"
+  backgroundImage={backgroundImage}
+>
+  <p>
+    During the winter of 2022, I volunteered for the Riding for the Disabled Association (RDA) in Nenagh. I was there for approximately 3 months. I predominantly helped with the children, who had significant mental disabilities, and helped them get on and off the horses while also guiding them around the arena.
+
+  </p>
+  <p>
+    The experience was very rewarding, and I learned a lot about the mentally disabled children and the differences in what each of them needs. I also learned how to communicate effectively with them and how to be patient and understanding. I would highly recommend volunteering for RDA or any other organization that helps people in need.
+  </p>
+</SectionLayout>
