@@ -1,0 +1,67 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  permalink: string;
+  current: string;
+  backgroundColor?: string;
+  backgroundImage?: string;
+  backgroundPosition?: string;
+  backgroundSize?: string;
+}
+
+const {
+  title,
+  description,
+  permalink,
+  current,
+  backgroundColor,
+  backgroundImage,
+  backgroundPosition,
+  backgroundSize,
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  permalink={permalink}
+  current={current}
+  backgroundColor={backgroundColor}
+  backgroundImage={backgroundImage}
+  backgroundPosition={backgroundPosition}
+  backgroundSize={backgroundSize}
+>
+  <div class="section-page">
+    <header class="section-header">
+      <h1>{title}</h1>
+      <hr />
+    </header>
+    <article class="content">
+      <slot />
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .section-page {
+    margin: 0 auto;
+    max-width: 42em;
+    width: 100%;
+  }
+
+  .section-header {
+    text-align: center;
+  }
+
+  .section-header h1 {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    margin: 0;
+  }
+
+  .section-header hr {
+    margin: 2em auto;
+  }
+</style>

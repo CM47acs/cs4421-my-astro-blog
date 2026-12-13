@@ -1,5 +1,4 @@
 ---
-import ThemeToggleButton from './ThemeToggleButton.svelte';
 const { current = '' } = Astro.props;
 ---
 
@@ -12,17 +11,21 @@ const { current = '' } = Astro.props;
     font-weight: 700;
     justify-content: flex-end;
     text-transform: uppercase;
+    flex-wrap: wrap;
+    gap: 0.25em;
+    min-width: 0;
   }
 
   a {
     color: inherit;
     text-decoration: none;
-    padding: 10px 5px;
+    padding: 10px 6px;
     display: block;
     position: relative;
-    margin-left: 20px;
-    min-width: 70px;
+    margin-left: 8px;
     text-align: center;
+    white-space: nowrap;
+    font-size: 0.82rem;
   }
 
   a:not(.selected) {
@@ -50,23 +53,26 @@ const { current = '' } = Astro.props;
     background: var(--primary-color);
   }
 
-  .theme-toggle-container {
-    width: 75px;
-  }
-
   @media screen and (max-width: 520px) {
-    .theme-toggle-container {
-      margin-right: 1em;
+    nav {
+      justify-content: center;
     }
+
+    a {
+      margin-left: 0;
+      font-size: 0.72rem;
+    }
+
   }
 
 </style>
 
 <nav>
-  <a class={current === "" ? "selected" : ""} href='/'>home</a>
-  <a class={current === "about" ? "selected" : ""} href='/about'>about</a>
-  <a class={current === "blog" ? "selected" : ""} href='/blog'>blog</a>
-  <div class="theme-toggle-container">
-    <ThemeToggleButton client:load />
-  </div>
+  <a class={current === "home" ? "selected" : ""} aria-current={current === "home" ? "page" : undefined} href="/">Home</a>
+  <a class={current === "learn-more" ? "selected" : ""} aria-current={current === "learn-more" ? "page" : undefined} href="/learn-more/">Learn more</a>
+  <a class={current === "learning-from-others" ? "selected" : ""} aria-current={current === "learning-from-others" ? "page" : undefined} href="/learning-from-others/">Learning from others</a>
+  <a class={current === "hackathons" ? "selected" : ""} aria-current={current === "hackathons" ? "page" : undefined} href="/hackathons/">Hackathons</a>
+  <a class={current === "volunteering" ? "selected" : ""} aria-current={current === "volunteering" ? "page" : undefined} href="/volunteering/">Volunteering</a>
+  <a class={current === "my-projects" ? "selected" : ""} aria-current={current === "my-projects" ? "page" : undefined} href="/my-projects/">My projects</a>
+  <a class={current === "the-future" ? "selected" : ""} aria-current={current === "the-future" ? "page" : undefined} href="/the-future/">The future</a>
 </nav>

@@ -1,0 +1,49 @@
+---
+import SectionLayout from '../layouts/SectionLayout.astro';
+
+const title = 'Learn more';
+const description = 'A little more about me';
+const permalink = `${Astro.site.href}learn-more`;
+---
+
+<SectionLayout
+  title={title}
+  description={description}
+  permalink={permalink}
+  current="learn-more"
+  backgroundImage="/assets/grad3.webp"
+  backgroundPosition="center"
+  backgroundSize="cover"
+>
+  <div class="portrait-frame">
+    <img src="/assets/blog/m.jpg" alt="Picture of Me" />
+  </div>
+  <p>
+    Hey, my name is Ciaran, and I am a first year Immersive Software Engineering student at the University of Limerick. I am an aspiring software engineer with a passion for learning and creating. I am always looking for new challenges and opportunities to grow as a developer. I am an a bit of a gamer and played soccer for 12 years. This instilled the importance of teamwork, accountability and positivity in me. These are hugely important in any team environment in my opinion, so I do my best to bring these qualities to any project I work on.
+  </p>
+</SectionLayout>
+
+<style>
+  .portrait-frame {
+    aspect-ratio: 9 / 8;
+    border-radius: 6px;
+    margin: 0 auto 1.5em;
+    max-width: 336px;
+    overflow: hidden;
+    width: 50%;
+  }
+
+  .portrait-frame img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    width: 100%;
+  }
+
+  @media (max-width: 600px) {
+    .portrait-frame {
+      width: 70%;
+    }
+  }
+</style>

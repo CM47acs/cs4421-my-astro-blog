@@ -1,0 +1,109 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = 'Learning from others';
+const description = 'Four stories about lessons, perspectives, and inspiration.';
+const permalink = `${Astro.site.href}learning-from-others`;
+const backgroundImage = '/assets/grad7.webp';
+const learningPosts = (await getCollection('posts'))
+  .filter((post) => post.data.slug.startsWith('learning-from-others-'))
+  .sort((a, b) => a.data.slug.localeCompare(b.data.slug));
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  permalink={permalink}
+  current="learning-from-others"
+  backgroundImage={backgroundImage}
+>
+  <div class="learning-page">
+    <header>
+      <h1>{title}</h1>
+      <p>Choose a story to read.</p>
+    </header>
+
+    <section class="learning-options" aria-label="Stories about learning from others">
+      {learningPosts.map((post) => (
+        <a class="learning-option" href={`/blog/${post.data.slug}/`}>
+          <span class="option-title">{post.data.title}</span>
+          <span class="option-description">{post.data.description}</span>
+          <span class="option-link">Read story <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .learning-page {
+    margin: 0 auto;
+    max-width: 64em;
+    width: 100%;
+  }
+
+  header {
+    margin: 0 auto 2.5em;
+    max-width: 42em;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    margin: 0;
+  }
+
+  .learning-options {
+    display: grid;
+    gap: 1.25em;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .learning-option {
+    border: 1px solid color-mix(in srgb, var(--text-secondary) 40%, transparent);
+    border-radius: 10px;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    min-height: 210px;
+    padding: 1.5em;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .learning-option:hover {
+    border-color: var(--primary-color);
+    color: inherit;
+    transform: translateY(-3px);
+  }
+
+  .option-title {
+    font-family: var(--font-family-sans);
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  .option-description {
+    color: var(--text-secondary);
+    flex: 1;
+    font-size: 1rem;
+    margin: 0.75em 0 1.25em;
+  }
+
+  .option-link {
+    color: var(--primary-color);
+    font-family: var(--font-family-sans);
+    font-weight: 700;
+  }
+
+  @media (max-width: 640px) {
+    .learning-options {
+      grid-template-columns: 1fr;
+    }
+
+    .learning-option {
+      min-height: 170px;
+    }
+  }
+</style>
