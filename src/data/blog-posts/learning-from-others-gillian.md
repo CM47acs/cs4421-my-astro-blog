@@ -2,7 +2,7 @@
 title: "Gillian Place"
 slug: learning-from-others-Gillian
 publishDate: "9 Dec 2026"
-description: "What I learned from the talk by George Dierberger."
+description: "What I learned from the talk by Gillian Place."
 backgroundImage: "/assets/grad9.webp"
 backgroundPosition: center
 backgroundSize: cover
